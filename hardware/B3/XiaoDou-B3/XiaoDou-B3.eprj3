@@ -1,0 +1,96 @@
+{
+  "name": "XiaoDou-B3",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-16 14:33:44",
+  "updated_at": "2026-12-16 14:33:44",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "小豆 1.0 • B3 • ESP32-S3 QFN56 / 4 MB NOR / USB-C / I2S",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "a7ba600e1a0649e7": {
+        "uuid": "a7ba600e1a0649e7",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "a0b7318f26074bbe": {
+        "uuid": "a0b7318f26074bbe",
+        "name": "Schematic1",
+        "board": "a7ba600e1a0649e7",
+        "source": "",
+        "version": "1797402824400",
+        "updateTime": 1797402824400
+      }
+    },
+    "sheets": {
+      "f5d6d6c369f847f8": {
+        "uuid": "f5d6d6c369f847f8",
+        "title": "P1",
+        "schematic_uuid": "a0b7318f26074bbe",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797402824400",
+        "updateTime": 1797402824400
+      }
+    },
+    "pcbs": {
+      "87fd75bd4be24938": {
+        "uuid": "87fd75bd4be24938",
+        "title": "PCB1",
+        "board": "a7ba600e1a0649e7",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797402842747",
+        "updateTime": 1797402842747
+      }
+    },
+    "panels": {
+      "f246374deef247f3": {
+        "uuid": "f246374deef247f3",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  },
+  "default_sheet": ""
+}

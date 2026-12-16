@@ -1,0 +1,7 @@
+# Preserve the original EasyEDA records and line endings on every platform.
+hardware/** -text
+firmware/** -text
+*.pcm binary
+*.bin binary
+*.png binary
+DeskBot.html -text -diff linguist-generated=true

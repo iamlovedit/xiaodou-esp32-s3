@@ -1,0 +1,31 @@
+﻿位号,数量,规格或名称,封装,立创编号,制造商,制造商型号,装配说明,器件资料
+C1 C13,2,1uF,C0402,C52923,SAMSUNG(三星),CL05A105KA5NQNC,,https://item.szlcsc.com/datasheet/CL05A105KA5NQNC/53938.html
+C2 C3,2,18pF,C0402,C19495439,TDK,C1005C0G1H180J/50,晶振负载初值，需实测频偏,https://item.szlcsc.com/datasheet/C1005C0G1H180J%252F50/20783836.html
+C4 C5,2,1.5pF,C0201,C88913,muRata(村田),GRM0335C1H1R5WA01D,射频匹配初值，需样机调谐,https://item.szlcsc.com/datasheet/GRM0335C1H1R5WA01D/90093.html
+C6 C8 C10 C11 C12 C14 C15 C17 C20 C22,10,100nF,C0402,C1525,SAMSUNG(三星),CL05B104KO5NNNC,,https://item.szlcsc.com/datasheet/CL05B104KO5NNNC/1877.html
+C7 C9 C19,3,10uF,C0603,C19702,SAMSUNG(三星),CL10A106KP8NNNC,,https://item.szlcsc.com/datasheet/CL10A106KP8NNNC/20411.html
+C16 C21,2,4.7uF,C0603,C19666,SAMSUNG(三星),CL10A475KO8NNNC,,https://item.szlcsc.com/datasheet/CL10A475KO8NNNC/20375.html
+C18,1,10uF,C0805,C15850,SAMSUNG(三星),CL21A106KAYNNNE,,https://item.szlcsc.com/datasheet/CL21A106KAYNNNE/16532.html
+D1,1,USBLC6-2SC6,SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL,C2687116,UMW(友台半导体),USBLC6-2SC6,USB D− / D+ 保护,https://item.szlcsc.com/datasheet/USBLC6-2SC6/2790619.html
+D2,1,SMF5.0A,SOD-123FL_L2.8-W1.7-LS3.6-RD,C2980403,GOODWORK(固得沃克),SMF5.0A,单向 TVS，阴极接 VBUS,https://item.szlcsc.com/datasheet/SMF5.0A/3402139.html
+J1,1,USB-C,USB-C_SMD-TYPE-C-31-M-12_1,C165948,韩国韩荣,TYPE-C-31-M-12,USB 2.0 设备，5 V 受电口,https://item.szlcsc.com/datasheet/TYPE-C-31-M-12/177331.html
+J2,1,U.FL,ANT-SMD_UFL-R-SMT-1-10,C88373,HRS(广濑),U.FL-R-SMT-1(10),外接 2.4 GHz 50 Ω 天线,https://item.szlcsc.com/datasheet/U.FL-R-SMT-1(10)/89552.html
+J3,1,ST7789,HDR-TH_8P-P2.54-V-M,C2883434,XKB Connection(中国星坤),X5511WV-08-C35D35-1000,1×8 直针，间距 2.54 mm，ST7789 线束,https://item.szlcsc.com/datasheet/X5511WV-08-C35D35-1000/3093926.html
+J4,1,PH2.0,CONN-TH_B2B-PH-K-S,C20504437,JST,B2B-PH-K-S,PH 系列 2 mm，8 Ω 扬声器，两端均不接地,https://atta.szlcsc.com/upload/public/pdf/source/20181010/C265101_22107ACC4D8714694FDA2DD97145FA81.pdf
+J5,1,UART0,HDR-TH_3P-P2.54-V-M-1,C49257,BOOMELE(博穆精密),2.54-1*3P针,1×3 直针，间距 2.54 mm，可不焊，作调试点,https://item.szlcsc.com/datasheet/2.54-1*3P%25E9%2592%2588/50265.html
+L1,1,2.7nH,L0201,C185546,muRata(村田),LQP03TN2N7C02D,射频匹配初值，需样机调谐,https://item.szlcsc.com/datasheet/LQP03TN2N7C02D/196951.html
+L2,1,2nH,L0402,C18216,muRata(村田),LQG15HS2N0S02D,VDD_RF 滤波,https://item.szlcsc.com/datasheet/LQG15HS2N0S02D/18909.html
+L3,1,24nH,L0201,C404587,TDK,MLG0603P24NHTD25,XTAL_P 串联，需实测频偏,https://atta.szlcsc.com/upload/public/pdf/source/20190722/C404604_5C8284E3ADD5CD9D4B1EBD02311DA866.pdf
+R1 R2 R3 R4 R6 R7 R8 R16,8,10kΩ,R0402,C25744,UNI-ROYAL(厚声),0402WGF1002TCE,,https://item.szlcsc.com/datasheet/0402WGF1002TCE/26487.html
+R5,1,0Ω,R0402,C17168,UNI-ROYAL(厚声),0402WGF0000TCE,Flash 时钟串联调试位，默认装 0 Ω,https://item.szlcsc.com/datasheet/0402WGF0000TCE/17853.html
+R9,1,100kΩ,R0402,C25741,UNI-ROYAL(厚声),0402WGF1003TCE,,https://item.szlcsc.com/datasheet/0402WGF1003TCE/26484.html
+R10 R11,2,5.1kΩ,R0402,C325521,Tyohm(幸亚电阻),RMC04025.1K1%N,USB CC1 和 CC2 独立下拉,https://item.szlcsc.com/datasheet/RMC04025.1K1%2525N/305726.html
+R12 R13 R17,3,22Ω,R0402,C25092,UNI-ROYAL(厚声),0402WGF220JTCE,R12、R13 为 USB 串联，R17 为 U2 的 IO1 串联阻尼初值，按双向实测调阻,https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf
+R14 R15,2,33Ω,R0402,C25105,UNI-ROYAL(厚声),0402WGF330JTCE,屏幕 SPI 源端串联,https://item.szlcsc.com/datasheet/0402WGF330JTCE/25848.html
+SW1 SW2 SW3 SW4,4,常开轻触按键,SW-TH_L6.0-W3.5-P6.50,C3021283,SOFNG(硕方),TS-1101-5026-Y2,1 对讲 / 2 专注 / 3 下载 / 4 复位,https://item.szlcsc.com/datasheet/TS-1101-5026-Y2/3545288.html
+U1,1,ESP32-S3,QFN-56_L7.0-W7.0-P0.40-TL-EP4.0,C2913192,ESPRESSIF(乐鑫),ESP32-S3,标准版 QFN56，裸露焊盘接地，按圆点对准 1 脚,https://item.szlcsc.com/datasheet/ESP32-S3/3198290.html
+U2,1,W25Q32JVSSIQ,SOIC-8_L5.3-W5.3-P1.27-LS8.0-BL,C179173,Winbond(华邦),W25Q32JVSSIQ,4 MB，3.3 V SPI NOR，供电 VFLASH,https://item.szlcsc.com/datasheet/W25Q32JVSSIQ/190567.html
+U3,1,AP7361C-33E-13,SOT-223_L6.5-W3.5-P2.30-LS7.0-BR,C500795,DIODES(美台),AP7361C-33E-13,固定 3.3 V，SOT-223，2 脚与散热片接地,https://item.szlcsc.com/datasheet/AP7361C-33E-13/513133.html
+U4,1,MAX98357A,TQFN-16_L3.0-W3.0-P0.50-BL-EP1.5,C910544,ADI(亚德诺)/MAXIM(美信),MAX98357AETE+T,单声道 I²S 放大器，裸露焊盘接地,https://item.szlcsc.com/datasheet/MAX98357AETE%252BT/978950.html
+U5,1,INMP441,MIC-SMD_INMP441,C5438445,TDK InvenSense(应美盛),INMP441,底部声孔与 PCB 开孔对齐，禁止堵孔,https://item.szlcsc.com/datasheet/INMP441/6315022.html
+Y1,1,40MHz,CRYSTAL-SMD_4P-L3.2-W2.5-BL,C47089401,CJ(江苏长电/长晶),40MHZ/3225/12PF/10PPM,40 MHz，CL 12 pF，±10 ppm，3225 四脚,https://item.szlcsc.com/datasheet/40MHZ%252F3225%252F12PF%252F10PPM/49277191.html

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>小豆 · 桌面机器人 1.0</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color:#163e36;background:#f7f8f4}
+body{margin:0;min-height:100svh;display:grid;place-items:center}
+main{width:min(960px,92vw);padding:32px 0}
+header,footer,.bar,.keys,.source{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:650;font-size:20px;letter-spacing:.04em}
+.logo{display:flex;gap:7px;align-items:center;justify-content:center;width:39px;height:33px;background:#153c34;border-radius:13px}
+.logo:before,.logo:after{content:"";background:#8effcf;width:5px;height:12px;border-radius:9px}
+code{font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.07em}
+header code{border:1px solid #cfdad3;border-radius:7px;padding:5px 10px}
+main>section{display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;box-shadow:0 18px 56px #163d3510;border:1px solid #dbe1db;border-radius:30px;background:white}
+.stage{background:radial-gradient(#3d806f20 1px,transparent 1.4px) 0 0/20px 20px,linear-gradient(125deg,#f0f5eb,#dcece5);position:relative;display:grid;place-items:center;padding:36px 12px;gap:18px;align-content:center}
+.robot{position:relative;width:min(266px,63vw);aspect-ratio:1/1.07;isolation:isolate;margin:32px 0 15px}
+.robot:after{content:"";position:absolute;background:radial-gradient(ellipse,#2b453f55 0%,transparent 69%);width:152%;left:-20%;bottom:-14%;height:19%;z-index:-3}
+.shell{position:absolute;inset:0;border-radius:23%;background:linear-gradient(130deg,#fffcf3,#f8f6ea 65%,#dedfd1);box-shadow:inset 3px 5px 4px #fffffff0,inset -2px -6px 10px #63726922,7px 3px 0 #bac6be,10px 9px 0 #84988c,15px 16px 28px #374b4728;border:1px solid #abc0b3}
+.shell:before{content:"";position:absolute;top:4%;left:49%;width:2.6%;aspect-ratio:1;border-radius:50%;background:#253c36;box-shadow:inset 1px 2px #354940,0 1px white}
+.shell:after{content:"";position:absolute;bottom:6%;left:28%;width:44%;height:9%;border-radius:12px;background:radial-gradient(circle,#36554c 20%,#a4afa6 25%,transparent 36%) 0 0/8.333% 33.33%}
+canvas{position:absolute;left:12%;top:10%;width:76%;border:5px solid #243632;border-radius:23%;box-shadow:0 -2px 1px #9aa59e,0 2px 2px white;background:#071d21}
+.feet{position:absolute;left:15%;bottom:-6%;width:19%;height:11%;background:#263e36;border-radius:35%;z-index:-1}
+.feet.right{left:68%}
+button{font:inherit;font-size:15px;color:inherit;font-weight:600;border:none;cursor:pointer;background:#eaf2ed;border-radius:14px;padding:14px 16px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .12s,filter .12s}
+button:disabled{opacity:.54;cursor:default}
+button:enabled:hover{filter:brightness(.96)}
+button:focus-visible{outline:3px solid #257dce;outline-offset:3px}
+button:enabled:active,button[aria-pressed="true"]{transform:translateY(2px)}
+.physical{position:absolute;padding:0;z-index:-1}
+.shell{pointer-events:none}
+#cap{left:32%;width:36%;height:14%;top:-7.6%;border:1px solid #ca773b;box-shadow:inset 1px 3px 2px #ffca8e;background:linear-gradient(#ffb35e,#e47729)}
+#cap:active,.pushed #cap{transform:translateY(5px)}
+#side{right:-9%;width:17%;height:24%;top:35%;border:1px solid #488d72;box-shadow:inset -3px 4px 3px #8dd8bf;background:linear-gradient(#7bdab3,#309674)}
+#side:active,.held #side{transform:translateX(-4px)}
+.status{min-height:30px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px}
+#bars{display:flex;align-items:center;gap:3px;height:24px}
+#bars i{width:4px;background:#25816a;border-radius:3px;height:var(--h,5px);transition:height .08s}
+.controls{padding:44px 36px;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.35;margin:0;letter-spacing:-.04em}
+p{margin:8px 0 20px;color:#536c63;font-size:14px;line-height:1.85}
+.source{padding:14px 0;border-top:1px solid #e1e9e4;font-size:14px}
+#mic{font-size:13px;padding:8px 13px;border-radius:10px}
+.keys>*{flex:auto}
+#talk{background:#ffac59;color:#42260f;min-width:44%}
+#power{background:#174b40;color:white}
+.bar{margin-top:24px;border-top:1px solid #e1e9e4;padding:22px 0 0;flex-wrap:wrap}
+#timer{padding:11px 15px;font-size:14px}
+#remaining{font:500 24px/1.2 Consolas,monospace;letter-spacing:.03em}
+#hint{margin:8px 0 0;font-size:13px;min-height:24px}
+#info{font-size:13px;color:#964416;margin-top:10px}
+footer{font-size:13px;color:#63756d;flex-wrap:wrap;padding:18px 6px}
+@media(max-width:740px){
+main{max-width:480px;padding:14px 0}main>section{grid-template-columns:1fr;border-radius:22px}header{margin:0 4px 12px}
+.brand{font-size:17px;gap:8px}.logo{width:33px;height:29px}.robot{width:min(48vw,185px);margin:20px 0 11px}
+.stage{padding:10px 8px;gap:12px}.controls{padding:22px}p{margin-bottom:12px}.source{padding:10px 0}
+.bar{margin-top:16px;padding-top:16px}.keys{gap:8px}.keys button{padding:13px 10px;font-size:14px}footer{font-size:12px;gap:5px}
+}
+</style>
+<main>
+<header><div class="brand"><span class="logo"></span>小豆 · 桌面机器人</div><code>V1.0</code></header>
+<section>
+<div class="stage">
+  <div class="robot" id="robot">
+    <button class="physical" id="cap" disabled aria-label="头顶对讲键"></button>
+    <button class="physical" id="side" disabled aria-label="侧面专注键"></button>
+    <div class="shell"><canvas width="240" height="240" aria-label="小豆的表情与计时屏"></canvas></div>
+    <span class="feet"></span><span class="feet right"></span>
+  </div>
+  <div class="status"><div id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span id="state" aria-live="polite">准备中</span></div>
+</div>
+<div class="controls">
+<h1>按住说话，松手回放</h1>
+<p>先开机听小豆问好。按住橙色键可以录下内置样音，启用麦克风后就能录自己的声音。</p>
+<div class="source"><span id="source">内置样音</span><button id="mic" disabled>启用麦克风</button></div>
+<div class="keys">
+<button id="power" disabled>开机试听</button>
+<button id="talk" disabled>按住录音</button>
+</div>
+<div class="bar"><span id="remaining">25:00</span><button id="timer" disabled>专注计时</button></div>
+<p id="hint">短按开始 25 分钟，长按 1.2 秒可试跑 10 秒。</p>
+<div id="info" role="alert"></div>
+</div>
+</section>
+<footer><span>离线试用 · 录音只在本机内存中处理</span><code>ESP32-S3 / 240 × 240</code></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const ctx=document.querySelector('canvas').getContext('2d',{alpha:false});
+const image=ctx.createImageData(240,240);
+const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const voices=['{{HELLO}}','{{QUIET}}','{{REST}}'].map(decode);
+const sample=new Int16Array(voices[0].buffer);
+let cpu,rx,tx,pixels,ac,node,stream,input,active=false,attempt=0;
+let mode=0,turn=0,ticks=0,sequence=0,sideHeld=false,sideFrames=0,topHeld=false,topFrames=0;
+const modeNames=['待机','正在录音','准备回放','正在回放','你好，我是小豆','没听清','休息一下'];
+const label=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s;};
+const sayError=e=>{$('info').textContent=e;};
+function boot(greet){
+  cpu.reset(...voices.map(b=>b.length),300,greet?1:0);
+  ticks=0;mode=greet?4:0;turn=0;sequence=0;
+  draw();
+}
+function draw(){
+  const left=cpu.paint();
+  for(let i=0,j=0;i<pixels.length;i++,j+=4){
+    const c=pixels[i];
+    image.data[j]=((c>>11)&31)*255/31;
+    image.data[j+1]=((c>>5)&63)*255/63;
+    image.data[j+2]=(c&31)*255/31;
+    image.data[j+3]=255;
+  }
+  ctx.putImageData(image,0,0);
+  const bars=document.querySelectorAll('#bars i');
+  bars.forEach((e,i)=>e.style.setProperty('--h',(5+cpu.level()/255*[6,13,19,13,6][i])+'px'));
+  label('state',active?mode===1?'录音 '+(cpu.frames()/100).toFixed(1)+' / 15 秒':mode===0&&left?'专注中':modeNames[mode]:'等待开机');
+  label('talk',mode===1?'松手回放':mode>1?'打断':'按住录音');
+  label('remaining',left?String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0'):'25:00');
+  label('timer',left?'结束专注':sideHeld?'松手开始':'专注计时');
+  label('hint',left?'计时独立运行，到点有中文语音提醒。':sideHeld?'屏幕出现 00:10 时松手即可试跑。':'短按开始 25 分钟，长按 1.2 秒可试跑 10 秒。');
+}
+function step(data){
+  const top=topHeld||topFrames>0,side=sideHeld||sideFrames>0;
+  if(topFrames)topFrames--;
+  if(sideFrames)sideFrames--;
+  for(let i=0;i<160;i++){
+    if(stream)rx[i]=Math.max(-32768,Math.min(32767,Math.round(data[i]*32768)));
+    else rx[i]=top?sample[(turn+i)%sample.length]:0;
+  }
+  turn=top?turn+160:0;
+  const last=mode;
+  ticks+=10;
+  mode=cpu.tick(ticks+300,top?1:0,side?1:0);
+  if(mode!==last||++sequence%4===0) draw();
+  const pcm=new Float32Array(160);
+  for(let i=0;i<160;i++)pcm[i]=tx[i]*0.55/32768;
+  node.port.postMessage(pcm,[pcm.buffer]);
+}
+const worklet=`
+class Duplex extends AudioWorkletProcessor{
+  constructor(){
+    super();this.input=new Float32Array(160);this.idx=0;
+    this.queue=[];this.pos=0;this.started=false;
+    this.port.onmessage=e=>{
+      if(this.queue.length>=10){this.queue.shift();this.pos=0}
+      this.queue.push(e.data);
+      if(this.queue.length>=3)this.started=true;
+    };
+  }
+  process(inputs,outputs){
+    const packet=outputs[0][0],mic=inputs[0][0];
+    for(let k=0;k<packet.length;++k){
+      this.input[this.idx++]=mic?mic[k]:0;
+      if(this.idx===160){
+        this.port.postMessage(this.input,[this.input.buffer]);
+        this.input=new Float32Array(160);this.idx=0;
+      }
+      if(this.started&&this.queue.length){
+        packet[k]=this.queue[0][this.pos++];
+        if(this.pos===160){this.queue.shift();this.pos=0}
+      }else{packet[k]=0;this.started=false}
+    }
+    return true;
+  }
+}
+registerProcessor('dou-io',Duplex);`;
+async function power(){
+  if(active){shutdown();return;}
+  $('power').disabled=true;
+  sayError('');
+  try{
+    ac=new AudioContext({sampleRate:16000,latencyHint:'interactive'});
+    await ac.resume();
+    await ac.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(worklet));
+    node=new AudioWorkletNode(ac,'dou-io',{outputChannelCount:[1]});
+    active=true;
+    boot(true);
+    node.port.onmessage=e=>{if(active)step(e.data)};
+    node.connect(ac.destination);
+    for(const id of ['talk','timer','cap','side','mic'])$(id).disabled=false;
+    label('power','关机');
+  }catch(e){shutdown();sayError('无法启动声音，请用新版 Chrome 或 Edge 打开。 '+e.message)}
+  $('power').disabled=false;
+}
+function release(){
+  topHeld=sideHeld=false;
+  $('robot').classList.remove('pushed','held');
+}
+function disconnectMic(){
+  ++attempt;
+  if(input)input.disconnect();
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  stream=input=null;
+  label('mic','启用麦克风');label('source','内置样音');
+  $('mic').disabled=!active;
+}
+function shutdown(){
+  active=false;release();topFrames=sideFrames=0;
+  disconnectMic();
+  if(node){node.port.onmessage=null;node.disconnect();node.port.close()}
+  if(ac)ac.close().catch(()=>{});
+  ac=node=null;
+  for(const id of ['talk','timer','cap','side'])$(id).disabled=true;
+  label('power','开机试听');boot(false);sayError('');
+}
+$('power').onclick=power;
+$('mic').onclick=async()=>{
+  if(stream){disconnectMic();return}
+  const request=++attempt;
+  $('mic').disabled=true;sayError('');
+  try{
+    const raw=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1},video:false});
+    if(request!==attempt||!active){raw.getTracks().forEach(t=>t.stop());return}
+    stream=raw;input=ac.createMediaStreamSource(stream);input.connect(node);
+    stream.getAudioTracks()[0].onended=()=>{if(raw===stream)disconnectMic()};
+    label('mic','关闭麦克风');label('source','本机麦克风已开启');
+  }catch(e){
+    if(request===attempt){disconnectMic();sayError('未能启用麦克风，仍可用内置样音测试。')}
+  }finally{if(request===attempt)$('mic').disabled=!active;}
+};
+function bind(id,top){
+  const button=$(id);let pointer=null,heldKey='';
+  function hold(value){
+    if(top){topHeld=value;if(value)topFrames=6}
+    else{sideHeld=value;if(value)sideFrames=6}
+    $('robot').classList.toggle(top?'pushed':'held',value);
+  }
+  button.onpointerdown=e=>{
+    if(!active||e.button!==0||!e.isPrimary)return;
+    pointer=e.pointerId;button.setPointerCapture(pointer);hold(true);
+  };
+  button.onpointerup=button.onpointercancel=button.onlostpointercapture=e=>{
+    if(e.pointerId===pointer){pointer=null;hold(false)}
+  };
+  button.oncontextmenu=e=>e.preventDefault();
+  button.onkeydown=e=>{
+    if(![' ','Enter'].includes(e.key))return;
+    e.preventDefault();if(!e.repeat&&active){heldKey=e.key;hold(true)}
+  };
+  button.onkeyup=e=>{if(e.key===heldKey){e.preventDefault();heldKey='';hold(false)}};
+  button.onblur=()=>{if(heldKey){heldKey='';hold(false)}};
+  button.onclick=e=>{if(e.detail===0&&active){hold(true);hold(false)}};
+}
+bind('talk',true);bind('cap',true);bind('timer',false);bind('side',false);
+window.addEventListener('blur',release);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){release();disconnectMic()}});
+window.addEventListener('pagehide',()=>{if(active)shutdown()});
+WebAssembly.instantiate(decode('{{CORE}}')).then(result=>{
+  cpu=result.instance.exports;
+  const ram=cpu.memory.buffer;
+  voices.forEach((v,i)=>new Uint8Array(ram,cpu.address(i),v.length).set(v));
+  rx=new Int16Array(ram,cpu.address(3),160);
+  tx=new Int16Array(ram,cpu.address(4),160);
+  pixels=new Uint16Array(ram,cpu.address(5),240*240);
+  boot(false);$('power').disabled=false;
+}).catch(e=>sayError('启动失败。'+e.message));
+</script>
+</html>
