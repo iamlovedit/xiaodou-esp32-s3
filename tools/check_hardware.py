@@ -45,9 +45,10 @@ def check(board):
         raise ValueError(f"Expected one EDA project in {board}, found {len(indexes)}")
     index = indexes[0]
     project = index.parent
-    if index.stem != project.name:
-        raise ValueError(f"Project folder and .eprj3 filename must match: {index}")
-    profile = json.loads(index.read_text(encoding="utf-8-sig"))["profile"]
+    metadata = json.loads(index.read_text(encoding="utf-8-sig"))
+    if not (project.name == index.stem == metadata["name"]):
+        raise ValueError(f"Project folder, .eprj3 filename and project name must match: {index}")
+    profile = metadata["profile"]
     (board_id,) = profile["boards"]
     sheets, pcb = [], []
     for uuid, sch in profile["schematics"].items():

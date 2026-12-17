@@ -6,17 +6,19 @@
 
 | 用途 | 文件 | 如何维护 |
 | --- | --- | --- |
-| 设计 | [XiaoDou-B6.eprj3](XiaoDou-B6/XiaoDou-B6.eprj3) | 在嘉立创 EDA 专业版打开。原理图为 `Schematic1 / P1`，电路板为 `PCB1`。 |
+| 设计 | [XiaoDou.eprj3](XiaoDou/XiaoDou.eprj3) | 在嘉立创 EDA 专业版打开。原理图为 `Schematic1 / P1`，电路板为 `PCB1`。 |
 | 采购 | [assembly/BOM.csv](assembly/BOM.csv) | 按位号分组，核对数量、型号、封装和立创编号。 |
 | 贴片 | [assembly/Placement.csv](assembly/Placement.csv) | EDA 导出的 UTF-16 制表符分隔文件。检查元件面、坐标原点和旋转角度。 |
 | 制板 | [fabrication/Thermal-vias.csv](fabrication/Thermal-vias.csv) | 盘中孔位置及工艺要求。实际送板前与钻孔文件核对。 |
 | 固件接口 | [board.h](../firmware/main/board.h) | 修改信号分配时同步检查固件中的 GPIO 定义。 |
 
-整个 [XiaoDou-B6 目录](XiaoDou-B6/) 共同构成可编辑工程。单独复制索引会遗漏原理图、PCB 和拼板。详见[嘉立创文件夹工程格式](XiaoDou-B6/eprj3-intro.md)。
+整个 [XiaoDou 目录](XiaoDou/) 共同构成可编辑工程。单独复制索引会遗漏原理图、PCB 和拼板。详见[嘉立创文件夹工程格式](XiaoDou/eprj3-intro.md)。
 
 ## 硬件版本
 
-`hardware/` 保存当前设计。硬件版次用带注释的 Git 标签标记，B6 对应 `hw-b6`。标签指向整个仓库的一次提交，可同时查看该版原理图、PCB、装配表和固件引脚。固件版本号单独管理。
+嘉立创工程名固定为 `XiaoDou`，工程目录、入口文件名和索引中的 `name` 字段保持一致。硬件版次用带注释的 Git 标签标记，固件版本号单独管理。
+
+B6 对应 `hw-b6`。该标签保留改名前的工程目录和文件名。在当前分支上请直接打开 [XiaoDou.eprj3](XiaoDou/XiaoDou.eprj3)。
 
 从仓库根目录运行以下命令，可查看已有硬件版本，并比较当前提交与 B6 的差异。
 
