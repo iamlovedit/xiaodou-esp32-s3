@@ -5,8 +5,8 @@
 ## 送板与装配
 
 - [ ] 从 B6 工程导出 Gerber 与 IPC 测试网表，交给板厂做 CAM/DFM 核对。确认 40 × 40 mm、四层、标称 1.6 mm、整面 L2 地和 L3 3V3。RF50 目标 50 Ω，USB 差分 90 Ω。按实际工艺复核线宽、侧隙和阻焊。
-- [ ] [23 个盘中孔坐标](../hardware/B6/fabrication/Thermal-vias.csv)全部树脂填孔、磨平、盖铜，U6 保留六窗、U3 保留两窗。核对 0201 钢网脱模和 U1、U3、U4、U6 裸焊盘，首件建议做 X 光检查。U5 的声孔不塞孔、不覆胶。
-- [ ] 核对 [BOM](../hardware/B6/assembly/BOM.csv) 和 PCB 中的器件位号。检查 U1、U2、U3、U4、U5、U6、D1 方向。D2 阴极到 VBUS，D3 阴极到 SYS5。U6 必须为 630 可调关断型号。C26 用 1 nF C0G。R25 用耐脉冲型。U2 用 H0，避免混用 HOLD# 版本。
+- [ ] [23 个盘中孔坐标](../hardware/fabrication/Thermal-vias.csv)全部树脂填孔、磨平、盖铜，U6 保留六窗、U3 保留两窗。核对 0201 钢网脱模和 U1、U3、U4、U6 裸焊盘，首件建议做 X 光检查。U5 的声孔不塞孔、不覆胶。
+- [ ] 核对 [BOM](../hardware/assembly/BOM.csv) 和 PCB 中的器件位号。检查 U1、U2、U3、U4、U5、U6、D1 方向。D2 阴极到 VBUS，D3 阴极到 SYS5。U6 必须为 630 可调关断型号。C26 用 1 nF C0G。R25 用耐脉冲型。U2 用 H0，避免混用 HOLD# 版本。
 - [ ] 检查 VBUS、SYS5、3V3、VFLASH 对地和相互之间有无意外短路。电容充电及半导体通路可能影响万用表读数。核对 U6.4 接 C25.1、U6.5 接 C16.1、C24.1 接 U6.2、C24.2 接地、C26.1 接 U6.8、C26.2 接地。C23.1 到 VBUS 经过约 1 Ω。
 
 ## 测点与首次上电

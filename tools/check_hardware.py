@@ -1,11 +1,11 @@
-"""Cross-check the B6 EDA project and manufacturing tables without an EDA install."""
+"""Cross-check the current EDA project and manufacturing tables without an EDA install."""
 from collections import Counter
 import csv
 import json
 from pathlib import Path
 
 
-BOARD = Path(__file__).resolve().parents[1] / "hardware" / "B6"
+BOARD = Path(__file__).resolve().parents[1] / "hardware"
 
 
 def designators(path, uuid, kind):
@@ -40,8 +40,14 @@ def table(path, delimiter=","):
 
 
 def check(board):
-    project = board / "XiaoDou-B6"
-    profile = json.loads((project / "XiaoDou-B6.eprj3").read_text(encoding="utf-8-sig"))["profile"]
+    indexes = [p for p in board.glob("*/*.eprj3") if not p.parent.name.endswith("_backup")]
+    if len(indexes) != 1:
+        raise ValueError(f"Expected one EDA project in {board}, found {len(indexes)}")
+    index = indexes[0]
+    project = index.parent
+    if index.stem != project.name:
+        raise ValueError(f"Project folder and .eprj3 filename must match: {index}")
+    profile = json.loads(index.read_text(encoding="utf-8-sig"))["profile"]
     (board_id,) = profile["boards"]
     sheets, pcb = [], []
     for uuid, sch in profile["schematics"].items():
@@ -82,11 +88,11 @@ def check(board):
     pads = [(row["散热焊盘"], row["孔序号"]) for row in vias]
     if not pads or len(set(pads)) != len(pads) or any(p.split(".")[0] not in expected for p, _ in pads):
         raise ValueError("Invalid thermal via table: check pad names and hole numbers")
-    print(f"B6 OK | {len(pcb)} matching designators | {len(vias)} thermal via entries")
+    print(f"{index.stem} OK | {len(pcb)} matching designators | {len(vias)} thermal via entries")
 
 
 if __name__ == "__main__":
     try:
         check(BOARD)
     except (OSError, ValueError, KeyError, csv.Error) as exc:
-        raise SystemExit(f"B6 check failed: {exc}") from exc
+        raise SystemExit(f"Hardware check failed: {exc}") from exc

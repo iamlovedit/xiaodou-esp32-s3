@@ -10,7 +10,7 @@
 
 ## B6 主板
 
-[小豆 B6](../hardware/B6/README.md) 采用 ESP32-S3 裸芯片，板载麦克风、功放、电子保险丝和 4 MB 旺宏 Flash。U6 和 C24 请按 [B6 物料表](../hardware/B6/assembly/BOM.csv)选型。
+[小豆 B6](../hardware/README.md) 采用 ESP32-S3 裸芯片，板载麦克风、功放、电子保险丝和 4 MB 旺宏 Flash。U6 和 C24 请按 [B6 物料表](../hardware/assembly/BOM.csv)选型。
 
 首板请按[上电检查表](B6-Bring-up.md)操作，先测 C25 的 VBUS、C16 的 SYS5、C18 的 3V3 和 C6 的 VFLASH。C23 位于串联阻尼电阻之后。烧录前核对 Flash ID 为 `C2 28 16`，当前固件镜像按 2 MB 配置。完成检查后可直接进入[烧录](#烧录)步骤。
 

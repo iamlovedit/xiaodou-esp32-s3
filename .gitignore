@@ -15,16 +15,16 @@ test-robot.pdb
 # Keep local review packages, exports and editor backups out of Git.
 /hardware/**/*_backup/
 /hardware/**/*.epro2
-/hardware/*/analysis/
-/hardware/*/checks.json
-/hardware/*/drawings/
-/hardware/*/mechanical/
-/hardware/*/review/
-/hardware/*/assembly/*
-!/hardware/*/assembly/BOM.csv
-!/hardware/*/assembly/Placement.csv
-/hardware/*/fabrication/*
-!/hardware/*/fabrication/Thermal-vias.csv
+/hardware/analysis/
+/hardware/checks.json
+/hardware/drawings/
+/hardware/mechanical/
+/hardware/review/
+/hardware/assembly/*
+!/hardware/assembly/BOM.csv
+!/hardware/assembly/Placement.csv
+/hardware/fabrication/*
+!/hardware/fabrication/Thermal-vias.csv
 /hardware/**/*.step
 /hardware/**/Assembly-BOM.html
 /hardware/**/*.zip

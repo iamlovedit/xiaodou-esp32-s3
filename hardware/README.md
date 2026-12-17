@@ -1,6 +1,6 @@
 # 小豆 B6 主板
 
-40 × 40 mm 四层板，采用 ESP32-S3、4 MB 旺宏 Flash 和 TPS259630 电子保险丝。当前为首板候选，尚未上电。装配和测量步骤见[首件检查表](../../docs/B6-Bring-up.md)。
+40 × 40 mm 四层板，采用 ESP32-S3、4 MB 旺宏 Flash 和 TPS259630 电子保险丝。当前为首板候选，尚未上电。装配和测量步骤见[首件检查表](../docs/B6-Bring-up.md)。
 
 ## 设计与交付
 
@@ -10,9 +10,23 @@
 | 采购 | [assembly/BOM.csv](assembly/BOM.csv) | 按位号分组，核对数量、型号、封装和立创编号。 |
 | 贴片 | [assembly/Placement.csv](assembly/Placement.csv) | EDA 导出的 UTF-16 制表符分隔文件。检查元件面、坐标原点和旋转角度。 |
 | 制板 | [fabrication/Thermal-vias.csv](fabrication/Thermal-vias.csv) | 盘中孔位置及工艺要求。实际送板前与钻孔文件核对。 |
-| 固件接口 | [board.h](../../firmware/main/board.h) | 修改信号分配时同步检查固件中的 GPIO 定义。 |
+| 固件接口 | [board.h](../firmware/main/board.h) | 修改信号分配时同步检查固件中的 GPIO 定义。 |
 
 整个 [XiaoDou-B6 目录](XiaoDou-B6/) 共同构成可编辑工程。单独复制索引会遗漏原理图、PCB 和拼板。详见[嘉立创文件夹工程格式](XiaoDou-B6/eprj3-intro.md)。
+
+## 硬件版本
+
+`hardware/` 保存当前设计。硬件版次用带注释的 Git 标签标记，B6 对应 `hw-b6`。标签指向整个仓库的一次提交，可同时查看该版原理图、PCB、装配表和固件引脚。固件版本号单独管理。
+
+从仓库根目录运行以下命令，可查看已有硬件版本，并比较当前提交与 B6 的差异。
+
+```powershell
+git fetch --tags origin
+git tag --list "hw-*"
+git diff --stat hw-b6 HEAD -- hardware/
+```
+
+确认新版硬件后，在对应提交上创建新的 `hw-<版次>` 标签，版次使用小写。保留已有标签，日常修改直接提交到当前目录。
 
 ## 修改后如何同步
 
@@ -23,7 +37,7 @@
 ```powershell
 python tools/check_hardware.py
 git status --short
-git add -A -- hardware/B6/
+git add -A -- hardware/
 git diff --cached --stat
 ```
 
