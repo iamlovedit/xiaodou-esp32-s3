@@ -8,13 +8,15 @@
 
 试用页将固件的 C 语言逻辑编译成 WebAssembly。按键消抖、语音片段、压缩回放、计时和表情都与板端共用代码。声卡、屏幕和麦克风由浏览器提供。整个页面可以离线打开，页面关闭后计时会停止。
 
-## 准备模块
+## B6 主板
 
-**B4 与 B4-S1 暂停使用。** 两版的缓启动电容 C24 接错，已在 [B5 工程](hardware/B5/XiaoDou-B5/) 中修正。
+[小豆 B6](hardware/B6/XiaoDou-B6/) 采用 ESP32-S3 裸芯片，板载麦克风、功放、电子保险丝和 4 MB 旺宏 Flash。U6 和 C24 请按 [B6 物料表](hardware/B6/BOM.csv)选型。
 
-**[B6 裸芯片主板](hardware/B6/XiaoDou-B6/)** 已加入电子保险丝和入口阻尼，使用 4 MB 旺宏 Flash。首板按[上电检查表](docs/B6-Bring-up.md)操作，先测 C25 的 VBUS、C16 的 SYS5、C18 的 3V3 和 C6 的 VFLASH。C23 位于串联阻尼电阻之后。B6 的 U6、C24 与 B5 不可混用，烧录前核对 C2 28 16 和当前 2 MB 镜像配置。使用主板时跳过下方的开发板模块接线步骤。
+首板请按[上电检查表](docs/B6-Bring-up.md)操作，先测 C25 的 VBUS、C16 的 SYS5、C18 的 3V3 和 C6 的 VFLASH。C23 位于串联阻尼电阻之后。烧录前核对 Flash ID 为 `C2 28 16`，当前固件镜像按 2 MB 配置。完成检查后可直接进入[烧录](#烧录)步骤。
 
-使用 **[B5 同步降压主板](hardware/B5/XiaoDou-B5/)** 或 [B3 线性稳压主板](hardware/B3/XiaoDou-B3/) 时，板上已有麦克风、功放和 USB-C 供电。请按丝印选择对应说明接线和上电，跳过下方的开发板模块接线步骤。B5 上电时依次检查 C23、C16 和 C18，确认 3.3 V 输出稳定。确认芯片型号、Flash 容量及 R17 已焊接后再进入烧录步骤。早期板参照 [B2 工程](hardware/B2/XiaoDou-B2/) 或 [B1 工程](hardware/B1/XiaoDou-B1/)。
+## 使用开发板单独测试固件
+
+以下模块清单和接线表仅供使用开发板搭建测试环境时参考。
 
 按 [ESP32-S3-DevKitC-1 v1.1 引脚表](https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html) 设计。固件使用 DIO、40 MHz、2 MB Flash 配置，不依赖外部 PSRAM。带八线 Flash 的板型、已占用下列 GPIO 的一体板、裸芯片以及未确认型号的模组，请先核对硬件。开发板的具体版本和容量尚未实物确认。
 

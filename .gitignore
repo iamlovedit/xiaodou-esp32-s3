@@ -25,7 +25,6 @@ __pycache__/
 /hardware/**/*_backup/
 /hardware/**/*.step
 /hardware/**/Assembly-BOM.html
-/XiaoDou-*-kit.zip
-/XiaoDou-B4-S1.zip
+/XiaoDou-*.zip
 /README.full.md
 /START.full.md
