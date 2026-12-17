@@ -4,15 +4,15 @@
 
 ## 手边没有硬件时
 
-双击 [DeskBot.html](DeskBot.html)，用 Chrome 或 Edge 打开。点「开机试听」，等问候结束后，按住橙色键约两秒再松开。默认输入是内置样音，点「启用麦克风」并允许访问后才能录自己的声音。再次点「关闭麦克风」、切到其他标签页或关机即停止使用麦克风。
+双击 [DeskBot.html](../simulator/DeskBot.html)，用 Chrome 或 Edge 打开。点「开机试听」，等问候结束后，按住橙色键约两秒再松开。默认输入是内置样音，点「启用麦克风」并允许访问后才能录自己的声音。再次点「关闭麦克风」、切到其他标签页或关机即停止使用麦克风。
 
 试用页将固件的 C 语言逻辑编译成 WebAssembly。按键消抖、语音片段、压缩回放、计时和表情都与板端共用代码。声卡、屏幕和麦克风由浏览器提供。整个页面可以离线打开，页面关闭后计时会停止。
 
 ## B6 主板
 
-[小豆 B6](hardware/B6/XiaoDou-B6/) 采用 ESP32-S3 裸芯片，板载麦克风、功放、电子保险丝和 4 MB 旺宏 Flash。U6 和 C24 请按 [B6 物料表](hardware/B6/BOM.csv)选型。
+[小豆 B6](../hardware/B6/README.md) 采用 ESP32-S3 裸芯片，板载麦克风、功放、电子保险丝和 4 MB 旺宏 Flash。U6 和 C24 请按 [B6 物料表](../hardware/B6/assembly/BOM.csv)选型。
 
-首板请按[上电检查表](docs/B6-Bring-up.md)操作，先测 C25 的 VBUS、C16 的 SYS5、C18 的 3V3 和 C6 的 VFLASH。C23 位于串联阻尼电阻之后。烧录前核对 Flash ID 为 `C2 28 16`，当前固件镜像按 2 MB 配置。完成检查后可直接进入[烧录](#烧录)步骤。
+首板请按[上电检查表](B6-Bring-up.md)操作，先测 C25 的 VBUS、C16 的 SYS5、C18 的 3V3 和 C6 的 VFLASH。C23 位于串联阻尼电阻之后。烧录前核对 Flash ID 为 `C2 28 16`，当前固件镜像按 2 MB 配置。完成检查后可直接进入[烧录](#烧录)步骤。
 
 ## 使用开发板单独测试固件
 
@@ -25,7 +25,7 @@
 - 1 块 INMP441 数字麦克风，1 块 MAX98357A I²S 功放，1 只 8 Ω / 2 W 扬声器
 - 2 只常开按钮，连接线、面包板，功放用稳定的 5 V 电源
 
-## 断电后按表接线
+### 开发板接线表（断电后操作）
 
 所有数字均为 **GPIO 号**。每一行的信号按从左到右的顺序一一对应。
 
@@ -48,7 +48,7 @@
 
 先在设备管理器核对开发板串口。拔插开发板时，应该能看到对应的 COM 口消失并重新出现。关闭正占用该端口的串口监视器。**写入会覆盖原程序、分区表和镜像覆盖区内的数据。** 已启用安全启动、闪存加密或特殊分区的板子需要走原项目的更新流程。
 
-在这个目录打开 PowerShell。以下示例中的 COM5 需要替换成开发板实际的端口。脚本不会自动挑选串口。
+在仓库根目录打开 PowerShell。下面的命令使用仓库附带的 v1.0.0 镜像。要测试自己编译的镜像，请按[固件构建说明](../firmware/README.md)使用 `--built`。以下示例中的 COM5 需要替换成开发板实际的端口。脚本不会自动挑选串口。
 
 ```powershell
 python tools/deskbot.py check
@@ -57,7 +57,7 @@ python tools/deskbot.py flash COM5
 
 第二条命令先用 esptool 将整片 Flash 读取到用户主目录的 `DeskBot-backups` 文件夹，然后才会写入。读取失败会停止，备份可能包含原设备的配置，请妥善保管。若连接停在 Connecting，可在按住 BOOT 时按一下 RESET，建立连接后松开 BOOT。写完按 RESET 启动。
 
-本机已准备独立构建工具。若把项目复制到别的电脑，校验只需 Python 3.10+，烧录可使用 ESP-IDF 5.5 终端中的 esptool 4.x。也可以用烧录工具选择 ESP32-S3，把 [合并文件](firmware/deskbot-s3-v1.0.0.bin) 写到 **0x0000**，手动写入前需自行做好备份。这个文件包含引导程序、分区表和应用。
+校验只需 Python 3.10+，烧录可使用 ESP-IDF 5.5 终端中的 esptool 4.x。也可以用烧录工具选择 ESP32-S3，把 [合并文件](../releases/firmware/deskbot-s3-v1.0.0.bin) 写到 **0x0000**，手动写入前需自行做好备份。这个文件包含引导程序、分区表和应用。
 
 ## 板上怎么用
 
@@ -83,29 +83,12 @@ python tools/deskbot.py flash COM5
 | 现象 | 排查位置 |
 |---|---|
 | 屏幕发光但没有图 | 检查 DIN 与 CLK、DC 与 CS、RST，核对屏幕的 ST7789 型号及 240 × 240 可视区 |
-| 偏色、倒置或图像错位 | 在 [board.h](main/board.h) 调整 LCD_BGR、LCD_INVERT、LCD_MIRROR_X/Y 和 LCD_Y_OFFSET，部分屏需 80 行偏移 |
+| 偏色、倒置或图像错位 | 在 [board.h](../firmware/main/board.h) 调整 LCD_BGR、LCD_INVERT、LCD_MIRROR_X/Y 和 LCD_Y_OFFSET，部分屏需 80 行偏移 |
 | 问候能听见，一直提示没听清 | 核对 L/R 接地、SD 到 GPIO6、MIC_SLOT 为 0，确认没有挡住模块背面的进声孔 |
 | 回放声音很小或失真 | 先判断问候音是否也小。只影响录音时微调 MIC_GAIN，所有声音都受影响时调整 VOICE_PERCENT |
 | 一出声就重启 | 检查 5 V 供电、公共地与扬声器接法，缩短功放电源线，先降低音量 |
 
+
 ## 重新构建
 
-引脚、屏幕方向和音量都在 [main/board.h](main/board.h)。本机直接运行以下命令。也支持在已激活的 ESP-IDF v5.5.3 终端下构建。
-
-```powershell
-python tools/deskbot.py build
-```
-
-构建完成后会合并镜像并刷新 SHA-256 文件。单独编译应用可用 `idf.py build`。随附的三个提示音由本机 Windows 慧慧中文语音合成。固件编译直接使用归档的 PCM，只有修改提示语时才需要执行 [voice.ps1](tools/voice.ps1)。
-
-用 Zig 0.14.1 可重建电脑试用版及运行本地测试。
-
-```powershell
-zig cc -std=c11 -O2 -Wall -Wextra -Werror -I main/core tests/test_robot.c main/core/robot.c main/core/face.c -o test-robot.exe
-.\test-robot.exe
-python tools/build_lab.py
-```
-
-本机若未将 Zig 加入 PATH，可以将 `zig` 替换成 `& "$env:USERPROFILE\.cache\deskbot-idf55\zig\ziglang\zig.exe"`，并把该可执行文件路径作为 build_lab.py 的首个参数。
-
-已完成固件交叉编译、镜像检查、本机核心逻辑测试和浏览器模拟输入测试。尚未连接实物，真实屏幕色序、麦克风增益、音量、供电与烧录过程仍待验证。
+见[固件构建与测试](../firmware/README.md)。其中包括 ESP-IDF 编译、主机测试、提示音生成和离线模拟器的构建命令。

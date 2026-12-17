@@ -1,30 +1,32 @@
-/build/
-/sdkconfig
-/sdkconfig.old
-/managed_components/
-/dependencies.lock
+# ESP-IDF and host builds
+/firmware/build/
+/firmware/build-*/
+/firmware/sdkconfig
+/firmware/sdkconfig.old
+/firmware/managed_components/
+/firmware/dependencies.lock
 /out/
 __pycache__/
 *.pyc
-/test-robot.exe
-/test-robot.pdb
+test-robot.exe
+test-robot.pdb
 
-# Keep complete EasyEDA Pro folder projects and small parts lists.
-# Local renders, STEP models, production exports and kits stay out of Git.
-/hardware/**
-!/hardware/**/
-!/hardware/**/XiaoDou-*/**
-!/hardware/**/*.eprj3
-!/hardware/**/eprj3-intro.md
-!/hardware/**/sch/**
-!/hardware/**/pcb/**
-!/hardware/**/panel/**
-!/hardware/**/BOM.csv
-!/hardware/**/Placement.csv
-!/hardware/**/Thermal-vias.csv
+# Editable EDA folders and assembly/fabrication CSVs are tracked.
+# Keep local review packages, exports and editor backups out of Git.
 /hardware/**/*_backup/
+/hardware/**/*.epro2
+/hardware/*/analysis/
+/hardware/*/checks.json
+/hardware/*/drawings/
+/hardware/*/mechanical/
+/hardware/*/review/
+/hardware/*/assembly/*
+!/hardware/*/assembly/BOM.csv
+!/hardware/*/assembly/Placement.csv
+/hardware/*/fabrication/*
+!/hardware/*/fabrication/Thermal-vias.csv
 /hardware/**/*.step
 /hardware/**/Assembly-BOM.html
+/hardware/**/*.zip
+/releases/**/*.zip
 /XiaoDou-*.zip
-/README.full.md
-/START.full.md

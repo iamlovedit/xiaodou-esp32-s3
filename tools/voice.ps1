@@ -1,6 +1,6 @@
 # Optional regeneration on Windows with an installed Mandarin SAPI voice.
 $ErrorActionPreference = 'Stop'
-$voiceDir = Join-Path $PSScriptRoot '..\main\voice'
+$voiceDir = Join-Path $PSScriptRoot '..\firmware\main\voice'
 [System.IO.Directory]::CreateDirectory($voiceDir) | Out-Null
 $tts = New-Object -ComObject SAPI.SpVoice
 $mandarin = $tts.GetVoices('Language=804')

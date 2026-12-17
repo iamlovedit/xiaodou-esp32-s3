@@ -10,9 +10,11 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
+PROJECT = ROOT/'firmware'
+BUILD = PROJECT/'build'
 CACHE = Path.home()/'.cache'/'deskbot-idf55'
-IMAGE = ROOT/'firmware'/'deskbot-s3-v1.0.0.bin'
-HASH = IMAGE.with_suffix('.sha256')
+RELEASE = ROOT/'releases'/'firmware'/'deskbot-s3-v1.0.0.bin'
+BUILT = BUILD/'merged.bin'
 
 
 def verify(data):
@@ -36,9 +38,12 @@ def verify(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def check():
-    digest = verify(IMAGE.read_bytes())
-    if HASH.read_text(encoding='ascii').split()[0] != digest:
+def check(image):
+    print('Image:', image, flush=True)
+    if image == BUILT and not image.is_file():
+        raise SystemExit('Run python tools/deskbot.py build first.')
+    digest = verify(image.read_bytes())
+    if image.with_suffix('.sha256').read_text(encoding='ascii').split()[0] != digest:
         raise ValueError('Bundle checksum mismatch')
     print('ESP32-S3 | bootloader, partition table, app OK |',digest,flush=True)
 
@@ -64,11 +69,11 @@ def build():
     python,env=environment()
     if not env.get('IDF_PATH'):
         raise SystemExit('Run this command from an ESP-IDF 5.5 terminal.')
-    dest=ROOT/'build'
+    dest=BUILD
     idf=Path(env['IDF_PATH'])/'tools/idf.py'
     subprocess.run([python,idf,'-B',dest,'-D',f'SDKCONFIG={dest / "sdkconfig"}','build'],
-                   env=env,cwd=ROOT,check=True)
-    merged=dest/'merged.bin'
+                   env=env,cwd=PROJECT,check=True)
+    merged=BUILT
     subprocess.run([python,'-m','esptool','--chip','esp32s3','merge_bin','-o',merged,
                     '@flash_args'],env=env,cwd=dest,check=True)
     data=merged.read_bytes()
@@ -79,14 +84,13 @@ def build():
         part=(dest/filename).read_bytes()
         if data[start:start+len(part)] != part:
             raise ValueError('Image differs at '+addr)
-    IMAGE.parent.mkdir(exist_ok=True)
-    IMAGE.write_bytes(data)
-    HASH.write_text(digest+'  '+IMAGE.name+'\n',encoding='ascii')
-    check()
+    merged.with_suffix('.sha256').write_text(digest+'  '+merged.name+'\n',encoding='ascii')
+    check(merged)
+    print('Use --built with check or flash to select this build. The release is unchanged.')
 
 
-def flash(port):
-    check()
+def flash(port, image):
+    check(image)
     python,env=environment()
     def esptool(*args):
         subprocess.run([python,'-m','esptool','--chip','esp32s3','--port',port,
@@ -98,16 +102,20 @@ def flash(port):
     if saved.stat().st_size < 2*1024*1024:
         raise ValueError('Incomplete backup or unsupported flash capacity')
     print('Backup saved:',saved,flush=True)
-    esptool('write_flash','0x0',IMAGE)
+    esptool('write_flash','0x0',image)
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     commands=parser.add_subparsers(dest='command',required=True)
     commands.add_parser('build')
-    commands.add_parser('check')
-    commands.add_parser('flash').add_argument('port',help='Board serial port, for example COM5')
+    for name in ('check','flash'):
+        command=commands.add_parser(name)
+        command.add_argument('--built',action='store_true',
+                             help='Use firmware/build/merged.bin instead of the bundled v1.0.0 image')
+        if name=='flash':
+            command.add_argument('port',help='Board serial port, for example COM5')
     args=parser.parse_args()
     if args.command=='build': build()
-    elif args.command=='check': check()
-    else: flash(args.port)
+    elif args.command=='check': check(BUILT if args.built else RELEASE)
+    else: flash(args.port, BUILT if args.built else RELEASE)
